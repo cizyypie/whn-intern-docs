@@ -1,28 +1,4 @@
 
-the tasks
-1. update this pop-up notification 
-![alt text](image.png)
-to including below data:
-
-    Nik: 
-
-    Nama:
-
-    Kode Mobil:
-    
-
-    Harap lakukan pengkinian data barcode BBM 
-
-    query=
-    select 
-
-    *
-
-    from ENTKENDARAAN where ATRNIKPENGEMUDI = <abatag dari user login>
-
-
-(need to add the second pict of the task)
-    ======
 ### Step 1: Database Setup
 1. **Insert new transaction type into `EBTTY`:**
    - `ABTTYID`: `8074`
@@ -31,9 +7,6 @@ to including below data:
 
      
 following the 'pengkinian-data-karyawan' first I insert new transaction type to EBTTY
-<img width="1034" height="827" alt="image" src="https://github.com/user-attachments/assets/210b303d-3ac3-4f4c-8394-b256a98c6d06" /> <img width="932" height="643" alt="image" src="https://github.com/user-attachments/assets/42f78e5c-0284-47ca-a465-8413514bb5de" />
-
-
 
 
 2. **Register a new check query in `EDBQ`:**
@@ -61,4 +34,17 @@ following the 'pengkinian-data-karyawan' first I insert new transaction type to 
 2. **Backend (`lib/perl/DCAF/Controller/Mobile.pm`):**
    - Save the image to photo storage.
    - Insert new row into `EBT` with `ABTTYID = 8074`, linking the driver NIK, car code, and image path.
+
+#### Pop-up Notification on the Homepage
+   <img width="704" height="512" alt="image" src="https://github.com/user-attachments/assets/c546a83c-b60e-483e-8bf3-d73369747394" />
+   
+#### Redirect to Pengkinian Data Barcode BBM (PTrUpdBarcodeBbm.vue)
+   <img width="972" height="487" alt="image" src="https://github.com/user-attachments/assets/d037eb7b-6933-467b-a5be-e970282e9e04" />
+   
+#### Success Notification
+   <img width="741" height="175" alt="image" src="https://github.com/user-attachments/assets/703ac6bd-95cf-4ec2-a92a-b167d39dfa5a" />
+   
+
+
+
 
