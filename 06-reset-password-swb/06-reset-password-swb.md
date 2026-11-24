@@ -1,14 +1,14 @@
 # Dokumentasi Fitur Validasi dan Riwayat Password
 
 ## 1. Deskripsi
-Fitur ini menambahkan aturan keamanan pada menu ubah kata sandi akun pengguna. Sistem memastikan kata sandi baru memiliki panjang minimal 4 karakter, tidak boleh sama dengan kata sandi yang sedang aktif, dan tidak boleh menggunakan kata sandi yang pernah tersimpan dalam riwayat.
+Fitur ini menambahkan aturan keamanan pada menu ubah kata sandi akun pengguna. Sistem memastikan kata sandi baru memiliki panjang **minimal 4 karakter**, tidak boleh sama dengan kata sandi yang sedang aktif atau yang sebelumnya digunakan.
 
 ## 2. Perubahan
 
 ### Database
 Pembuatan tabel baru dan dua query pendukung di database swb.
 
-1. Tabel riwayat kata sandi
+1. Tabel **riwayat kata sandi**
 File migrasi pada lib/db/migration/20261123_password_history.sql baris 4 sampai 13.
 ```sql
 CREATE TABLE IF NOT EXISTS swb.EACUPH (
@@ -22,7 +22,7 @@ CREATE TABLE IF NOT EXISTS swb.EACUPH (
 ) ENGINE=InnoDB COMMENT='User Password History';
 ```
 
-2. Query verifikasi riwayat kata sandi
+2. Query **verifikasi** riwayat kata sandi
 Pendaftaran query 253011 dcafCheckPasswordHistory untuk mengecek kecocokan hash baru dengan riwayat.
 ```sql
 select
@@ -35,7 +35,7 @@ where
   and t0.AACUPHPW = password(?)
 ```
 
-3. Query penyimpanan kata sandi lama
+3. Query **penyimpanan** kata sandi lama
 Pendaftaran query 253012 dcafInsertPasswordHistory untuk menyalin hash lama ke tabel riwayat.
 ```sql
 insert into EACUPH (AACUID, AACUPHPW)
@@ -50,7 +50,7 @@ where
 
 ### Backend
 Modifikasi controller Account pada lib/perl/DCAF/Controller/Account.pm baris 243 sampai 284 di dalam operasi changePassword.
-Bagian ini memproses validasi panjang karakter, perbandingan kata sandi lama, pengecekan ke tabel riwayat, dan pencatatan riwayat baru.
+Bagian ini memproses **validasi panjang karakter, perbandingan kata sandi lama, pengecekan ke tabel riwayat, dan pencatatan riwayat baru.**
 ```perl
 if (length($vpassn1) < 4) {
     $ros->{q}->{e}->{status} = 400;
